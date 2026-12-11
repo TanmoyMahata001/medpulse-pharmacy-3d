@@ -980,7 +980,28 @@ function buildItem(raw: RawMed, index: number): MedicineItem {
 }
 
 function generate1000Medicines(): MedicineItem[] {
-  const items: MedicineItem[] = CURATED_MEDICINES.map((raw, idx) => buildItem(raw, idx))
+  // Interleave curated flagship medicines across dosage forms so storefront displays rich variety first
+  const byForm = new Map<DosageForm, RawMed[]>()
+  for (const med of CURATED_MEDICINES) {
+    const list = byForm.get(med.dosageForm) ?? []
+    list.push(med)
+    byForm.set(med.dosageForm, list)
+  }
+  const interleavedCurated: RawMed[] = []
+  const formQueues = Array.from(byForm.values())
+  let added = true
+  while (added) {
+    added = false
+    for (const q of formQueues) {
+      const next = q.shift()
+      if (next) {
+        interleavedCurated.push(next)
+        added = true
+      }
+    }
+  }
+
+  const items: MedicineItem[] = interleavedCurated.map((raw, idx) => buildItem(raw, idx))
 
   let counter = 0
   while (items.length < 1000) {

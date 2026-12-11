@@ -217,6 +217,10 @@ export function MedicineStoreSection({
                     <div className="space-y-3">
                       <MedicineImage
                         name={med.name}
+                        salt={med.salt}
+                        manufacturer={med.manufacturer}
+                        dosage={med.dosage}
+                        category={med.category}
                         dosageForm={med.dosageForm}
                         accent={med.accent}
                         coldChain={med.coldChain}

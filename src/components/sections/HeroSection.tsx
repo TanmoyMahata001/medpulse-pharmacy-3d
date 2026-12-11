@@ -126,6 +126,7 @@ export function HeroSection({
                     >
                       <MedicineImage
                         name={med.name}
+                        category={med.category}
                         dosageForm={med.dosageForm}
                         accent={med.accent}
                         coldChain={med.coldChain}

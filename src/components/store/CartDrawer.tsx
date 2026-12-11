@@ -151,6 +151,7 @@ export function CartDrawer({
                   >
                     <MedicineImage
                       name={medicine.name}
+                      category={medicine.category}
                       dosageForm={medicine.dosageForm}
                       accent={medicine.accent}
                       coldChain={medicine.coldChain}

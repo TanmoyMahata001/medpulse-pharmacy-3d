@@ -96,6 +96,7 @@ export function ChatMessageCard({
               <div className="flex items-center justify-between gap-2.5">
                 <MedicineImage
                   name={med.name}
+                  category={med.category}
                   dosageForm={med.dosageForm}
                   accent={med.accent}
                   coldChain={med.coldChain}
