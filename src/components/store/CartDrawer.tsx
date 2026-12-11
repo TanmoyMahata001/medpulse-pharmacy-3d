@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import type { CartEntry } from '../sections/MedicineStoreSection'
 import type { MedicineItem } from '../../data/medicineData'
+import { MedicineImage } from './MedicineImage'
 
 interface CartDrawerProps {
   isOpen: boolean
@@ -146,6 +147,13 @@ export function CartDrawer({
                     key={medicine.id}
                     className="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3"
                   >
+                    <MedicineImage
+                      name={medicine.name}
+                      dosageForm={medicine.dosageForm}
+                      accent={medicine.accent}
+                      coldChain={medicine.coldChain}
+                      size="sm"
+                    />
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-semibold text-white truncate">
                         {medicine.name}

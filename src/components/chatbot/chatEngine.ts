@@ -160,13 +160,7 @@ export function generateBotResponse(
       tokens.length === 0
         ? MEDICINE_CATALOG.slice(0, 4)
         : MEDICINE_CATALOG.filter((med) =>
-            tokens.some(
-              (tok) =>
-                med.name.toLowerCase().includes(tok) ||
-                med.salt.toLowerCase().includes(tok) ||
-                med.category.toLowerCase().includes(tok) ||
-                med.symptoms.some((s) => s.includes(tok))
-            )
+            tokens.every((tok) => med.searchIndex.includes(tok))
           )
 
     if (matches.length > 0) {
@@ -174,7 +168,7 @@ export function generateBotResponse(
         message: {
           id: `bot-${Date.now()}`,
           sender: 'bot',
-          text: `Found ${matches.length} genuine medicine(s) ready for 15-min delivery — tap "+ Add" to order:`,
+          text: `Found ${matches.length.toLocaleString()} matching medicine(s) in our 1,000+ catalog — tap "+ Add" to order:`,
           timestamp: nowTime(),
           medicines: matches.slice(0, 4),
           quickReplies: ['Find Acidity Meds', 'Find Cold & Cough', 'Track #MED-2049'],

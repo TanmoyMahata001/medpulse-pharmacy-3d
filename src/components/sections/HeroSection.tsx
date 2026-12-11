@@ -16,6 +16,7 @@ import {
   type MedicineCategory,
   type MedicineItem,
 } from '../../data/medicineData'
+import { MedicineImage } from '../store/MedicineImage'
 
 interface HeroSectionProps {
   pincode: string
@@ -37,15 +38,16 @@ export function HeroSection({
   onGoToUploadRx,
 }: HeroSectionProps) {
   const quickMatches = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
-    if (!q) return []
-    return MEDICINE_CATALOG.filter(
-      (m) =>
-        m.name.toLowerCase().includes(q) ||
-        m.salt.toLowerCase().includes(q) ||
-        m.category.toLowerCase().includes(q) ||
-        m.symptoms.some((s) => s.includes(q))
-    ).slice(0, 4)
+    const tokens = searchQuery
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+    if (tokens.length === 0) return []
+    return MEDICINE_CATALOG.filter((m) => tokens.every((tok) => m.searchIndex.includes(tok))).slice(
+      0,
+      5
+    )
   }, [searchQuery])
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -68,7 +70,7 @@ export function HeroSection({
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-mintAccent/30">
             <span className="w-2 h-2 rounded-full bg-mintAccent animate-pulse" />
             <span className="font-mono text-[11px] sm:text-xs text-slate-200">
-              Express Delivery Active for Pincode {pincode} • 15–20 Mins
+              1,000+ Medicines Ready for Pincode {pincode} • 15-Min Delivery
             </span>
           </div>
 
@@ -81,7 +83,7 @@ export function HeroSection({
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-lg max-w-2xl leading-relaxed">
-            Search medicines by name, salt composition, or symptoms — upload your doctor&apos;s
+            Search across 1,000+ medicines by brand, salt composition, or symptoms — upload your
             prescription and get temperature-controlled doorstep delivery tracked live in 3D.
           </p>
 
@@ -96,7 +98,7 @@ export function HeroSection({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search Dolo 650, Insulin, Paracetamol, fever, acidity..."
+                placeholder="Search 1,000+ medicines: Dolo 650, Insulin, Azithral, fever, acidity..."
                 className="flex-1 bg-transparent py-2.5 px-2 text-sm text-white placeholder:text-slate-400 focus:outline-none"
               />
               <button
@@ -107,24 +109,33 @@ export function HeroSection({
               </button>
             </form>
 
-            {/* Live Instant Dropdown Matches */}
+            {/* Live Instant Dropdown Matches with Thumbnails */}
             {quickMatches.length > 0 && (
-              <div className="mt-2 glass-panel rounded-2xl p-2 space-y-1 border-cyanAccent/30">
+              <div className="mt-2 glass-panel rounded-2xl p-2 space-y-1.5 border-cyanAccent/30">
                 {quickMatches.map((med) => (
                   <div
                     key={med.id}
-                    className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl hover:bg-white/5 transition-colors"
+                    className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl hover:bg-white/5 transition-colors"
                   >
                     <button
                       type="button"
                       onClick={onGoToStore}
-                      className="text-left flex-1 min-w-0"
+                      className="flex items-center gap-3 text-left flex-1 min-w-0"
                     >
-                      <div className="text-xs sm:text-sm font-semibold text-white truncate">
-                        {med.name}
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-400 truncate">
-                        {med.salt} • ₹{med.priceInr} • {med.etaMinutes}m ETA
+                      <MedicineImage
+                        name={med.name}
+                        dosageForm={med.dosageForm}
+                        accent={med.accent}
+                        coldChain={med.coldChain}
+                        size="sm"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs sm:text-sm font-semibold text-white truncate">
+                          {med.name}
+                        </div>
+                        <div className="text-[11px] font-mono text-slate-400 truncate">
+                          {med.salt} • ₹{med.priceInr} • {med.etaMinutes}m ETA
+                        </div>
                       </div>
                     </button>
                     <button
@@ -141,7 +152,6 @@ export function HeroSection({
             )}
           </div>
 
-          {/* Quick Category Chips */}
           <div className="flex flex-wrap gap-2">
             {MEDICINE_CATEGORIES.filter((c) => c !== 'All').map((cat) => (
               <button
@@ -157,13 +167,12 @@ export function HeroSection({
             ))}
           </div>
 
-          {/* Primary Action Buttons */}
           <div className="flex flex-wrap gap-3 pt-1">
             <button
               onClick={onGoToStore}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyanAccent text-obsidian font-semibold text-sm hover:brightness-110 transition-all shadow-[0_0_25px_rgba(0,240,255,0.28)]"
             >
-              <span>Order Medicines Now</span>
+              <span>Browse 1,000+ Medicines</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
@@ -175,7 +184,6 @@ export function HeroSection({
             </button>
           </div>
 
-          {/* Pharmacy Trust Stats */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             {PHARMACY_BRAND.trustStats.map((stat) => (
               <div key={stat.label} className="glass-panel rounded-xl p-3.5">
@@ -188,7 +196,6 @@ export function HeroSection({
           </div>
         </motion.div>
 
-        {/* Right Side Floating Clinical Badges */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import type { ChatMessage } from './chatEngine'
 import type { MedicineItem } from '../../data/medicineData'
+import { MedicineImage } from '../store/MedicineImage'
 
 interface ChatMessageCardProps {
   message: ChatMessage
@@ -92,8 +93,15 @@ export function ChatMessageCard({
               key={med.id}
               className="glass-panel rounded-xl p-3 space-y-2 border-white/15"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
+              <div className="flex items-center justify-between gap-2.5">
+                <MedicineImage
+                  name={med.name}
+                  dosageForm={med.dosageForm}
+                  accent={med.accent}
+                  coldChain={med.coldChain}
+                  size="sm"
+                />
+                <div className="min-w-0 flex-1">
                   <div className="text-xs font-semibold text-white truncate">{med.name}</div>
                   <div className="text-[10px] font-mono text-slate-400 truncate">
                     {med.salt} • ₹{med.priceInr}
