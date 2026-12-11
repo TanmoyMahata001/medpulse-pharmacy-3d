@@ -115,8 +115,16 @@ export function generateBotResponse(
     return generateRxScanResponse('patient_rx_upload.pdf')
   }
 
-  // 3. Customer FAQ (delivery, payment, pharmacist, returns)
+  // 3. Customer FAQ (delivery, pan-india, payment, pharmacist, returns)
   if (
+    lower.includes('india') ||
+    lower.includes('delhi') ||
+    lower.includes('mumbai') ||
+    lower.includes('kolkata') ||
+    lower.includes('chennai') ||
+    lower.includes('hyderabad') ||
+    lower.includes('patna') ||
+    lower.includes('pincode') ||
     lower.includes('charge') ||
     lower.includes('free') ||
     lower.includes('time') ||
@@ -129,7 +137,7 @@ export function generateBotResponse(
       message: {
         id: `bot-${Date.now()}`,
         sender: 'bot',
-        text: `Express 15–20 minute delivery is FREE on all medicine orders! We accept UPI, Debit/Credit Cards, and Cash on Delivery (COD). Cold-chain insulin & vaccines ship in 2°C–8°C thermal pods.`,
+        text: `We deliver ALL OVER INDIA across 19,000+ pincodes (all 28 states & 8 UTs)! Metro cities (Delhi NCR, Mumbai, Bengaluru, Kolkata, Chennai, Hyderabad) get 15–20 min express dispatch; all other pincodes get Same-Day / 24h delivery. FREE delivery, UPI, Cards & COD accepted.`,
         timestamp: nowTime(),
         quickReplies: ['Find Dolo 650', 'Find Insulin', 'Track #MED-2049'],
       },

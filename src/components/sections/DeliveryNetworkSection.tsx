@@ -43,18 +43,18 @@ export function DeliveryNetworkSection({
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel border-mintAccent/30">
             <Navigation className="w-3.5 h-3.5 text-mintAccent" />
             <span className="font-mono text-xs text-mintAccent uppercase tracking-wider">
-              Live 3D Express Tracking
+              Pan-India 3D Express Network
             </span>
           </div>
 
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-            Track Your Medicine{' '}
+            All-India Medicine Tracking{' '}
             <span className="text-cyanAccent">From Hub to Doorstep</span>
           </h2>
 
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Every order is dispatched from your nearest licensed micro-hub with live GPS corridor
-            tracking and 2°C–8°C cold-chain telemetry.
+            Active dispatch hubs across Delhi NCR, Mumbai, Kolkata, Bengaluru, Hyderabad, Chennai,
+            and 19,000+ Indian pincodes with live 2°C–8°C cold-chain telemetry.
           </p>
 
           {/* Order ID Quick Search */}

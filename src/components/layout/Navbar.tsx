@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Activity, Bot, MapPin, ShoppingCart, FileUp } from 'lucide-react'
 import { PHARMACY_BRAND } from '../../data/medicineData'
+import { INDIA_CITY_PRESETS, resolveIndiaPincode } from '../../data/indiaData'
 
 interface NavbarProps {
   pincode: string
@@ -21,11 +22,12 @@ export function Navbar({
 }: NavbarProps) {
   const [editingPin, setEditingPin] = useState(false)
   const [pinInput, setPinInput] = useState(pincode)
+  const deliveryInfo = resolveIndiaPincode(pincode)
 
   const navItems = [
     { id: 'hero', label: 'Home' },
     { id: 'store', label: 'Medicines' },
-    { id: 'network', label: 'Live 3D Track' },
+    { id: 'network', label: 'India 3D Track' },
     { id: 'how-it-works', label: 'Upload Rx' },
     { id: 'support', label: '24/7 Care' },
   ]
@@ -55,48 +57,78 @@ export function Navbar({
                 {PHARMACY_BRAND.name}
               </span>
               <span className="font-mono text-[10px] text-mintAccent tracking-wider uppercase">
-                15-Min Express Care
+                All-India • 19,000+ Pincodes
               </span>
             </div>
           </button>
 
-          {/* Pincode selector */}
-          <div className="relative hidden sm:block">
+          {/* Pan-India Pincode & City Selector */}
+          <div className="relative">
             <button
               onClick={() => setEditingPin((v) => !v)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 transition-colors"
             >
-              <MapPin className="w-3.5 h-3.5 text-cyanAccent" />
-              <span>
-                Deliver to <strong className="text-white font-mono">{pincode}</strong>
+              <MapPin className="w-3.5 h-3.5 text-cyanAccent shrink-0" />
+              <span className="hidden sm:inline truncate max-w-[160px]">
+                <strong className="text-white">{deliveryInfo.city}</strong>{' '}
+                <span className="font-mono text-cyanAccent">{deliveryInfo.pincode}</span>
               </span>
+              <span className="sm:hidden font-mono text-white">{deliveryInfo.pincode}</span>
             </button>
 
             {editingPin && (
-              <form
-                onSubmit={savePincode}
-                className="absolute top-full left-0 mt-2 w-60 glass-panel rounded-2xl p-3 space-y-2 border-cyanAccent/40 z-50"
-              >
-                <div className="font-mono text-[10px] text-slate-400 uppercase">
-                  Check Express Delivery Pincode
+              <div className="absolute top-full left-0 mt-2 w-72 sm:w-80 glass-panel rounded-2xl p-3.5 space-y-3 border-cyanAccent/40 z-50">
+                <form onSubmit={savePincode} className="space-y-2">
+                  <div className="font-mono text-[10px] text-slate-400 uppercase">
+                    Enter Any Indian Pincode (19,000+ Covered)
+                  </div>
+                  <div className="flex gap-1.5">
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={pinInput}
+                      onChange={(e) => setPinInput(e.target.value)}
+                      placeholder="e.g. 110001, 400001, 700001"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-cyanAccent focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="px-3 py-1.5 rounded-lg bg-cyanAccent text-obsidian text-xs font-semibold"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                </form>
+
+                <div className="space-y-1.5">
+                  <div className="font-mono text-[10px] text-slate-400 uppercase">
+                    Quick Select Major Cities
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5 max-h-44 overflow-y-auto" data-lenis-prevent>
+                    {INDIA_CITY_PRESETS.map((preset) => (
+                      <button
+                        key={preset.pincode}
+                        type="button"
+                        onClick={() => {
+                          setPinInput(preset.pincode)
+                          onChangePincode(preset.pincode)
+                          setEditingPin(false)
+                        }}
+                        className={`text-left px-2.5 py-1.5 rounded-lg border text-[11px] transition-colors ${
+                          pincode === preset.pincode
+                            ? 'bg-cyanAccent/15 border-cyanAccent text-cyanAccent'
+                            : 'bg-white/5 border-white/10 text-slate-300 hover:border-white/25'
+                        }`}
+                      >
+                        <div className="font-semibold truncate">{preset.city}</div>
+                        <div className="font-mono text-[9px] text-slate-400">
+                          {preset.pincode} • {preset.etaLabel}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex gap-1.5">
-                  <input
-                    type="text"
-                    maxLength={6}
-                    value={pinInput}
-                    onChange={(e) => setPinInput(e.target.value)}
-                    placeholder="e.g. 560038"
-                    className="flex-1 px-2.5 py-1.5 rounded-lg bg-obsidian border border-white/15 text-xs font-mono text-white focus:border-cyanAccent focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="px-3 py-1.5 rounded-lg bg-cyanAccent text-obsidian text-xs font-semibold"
-                  >
-                    Set
-                  </button>
-                </div>
-              </form>
+              </div>
             )}
           </div>
         </div>

@@ -20,6 +20,7 @@ import {
   type MedicineCategory,
   type MedicineItem,
 } from './data/medicineData'
+import { resolveIndiaPincode } from './data/indiaData'
 
 export function App() {
   const scrollProgressRef = useRef(0)
@@ -153,17 +154,18 @@ export function App() {
       (entry) => `${entry.medicine.name} ×${entry.quantity}`
     )
     const hasColdChain = Object.values(cart).some((e) => e.medicine.coldChain)
+    const deliveryInfo = resolveIndiaPincode(pincode)
 
     const newOrder: DeliveryOrder = {
       id: newId,
       patientName: details.patientName,
       items: itemNames,
       status: hasColdChain ? 'Cold-Chain Verified' : 'Dispatched',
-      etaMinutes: 15,
+      etaMinutes: deliveryInfo.speedTier === '15-Min Metro Express' ? 15 : 25,
       temperatureC: hasColdChain ? 4.1 : 20.2,
-      hubName: `Express Hub (${pincode})`,
-      destinationName: details.address,
-      courierId: 'DRN-X9',
+      hubName: deliveryInfo.hubName,
+      destinationName: `${details.address} (${deliveryInfo.city})`,
+      courierId: 'DRN-IND-9',
       progress: 0.15,
       routeIndex: orders.length % 3,
       accent: '#00F0FF',

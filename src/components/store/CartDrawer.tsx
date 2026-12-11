@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import type { CartEntry } from '../sections/MedicineStoreSection'
 import type { MedicineItem } from '../../data/medicineData'
+import { resolveIndiaPincode } from '../../data/indiaData'
 import { MedicineImage } from './MedicineImage'
 
 interface CartDrawerProps {
@@ -54,6 +55,7 @@ export function CartDrawer({
 
   if (!isOpen) return null
 
+  const deliveryInfo = resolveIndiaPincode(pincode)
   const entries = Object.values(cart)
   const subtotal = entries.reduce((sum, e) => sum + e.medicine.priceInr * e.quantity, 0)
   const mrpTotal = entries.reduce((sum, e) => sum + e.medicine.mrpInr * e.quantity, 0)
@@ -85,7 +87,7 @@ export function CartDrawer({
             <div>
               <h2 className="font-display font-bold text-base text-white">Your Medicine Cart</h2>
               <p className="font-mono text-[10px] text-mintAccent">
-                Express 15-min delivery to {pincode}
+                {deliveryInfo.etaLabel} delivery to {deliveryInfo.city} ({deliveryInfo.pincode})
               </p>
             </div>
           </div>

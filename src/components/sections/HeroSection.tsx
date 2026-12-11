@@ -16,6 +16,7 @@ import {
   type MedicineCategory,
   type MedicineItem,
 } from '../../data/medicineData'
+import { resolveIndiaPincode } from '../../data/indiaData'
 import { MedicineImage } from '../store/MedicineImage'
 
 interface HeroSectionProps {
@@ -37,6 +38,7 @@ export function HeroSection({
   onGoToStore,
   onGoToUploadRx,
 }: HeroSectionProps) {
+  const deliveryInfo = resolveIndiaPincode(pincode)
   const quickMatches = useMemo(() => {
     const tokens = searchQuery
       .trim()
@@ -70,21 +72,21 @@ export function HeroSection({
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-mintAccent/30">
             <span className="w-2 h-2 rounded-full bg-mintAccent animate-pulse" />
             <span className="font-mono text-[11px] sm:text-xs text-slate-200">
-              1,000+ Medicines Ready for Pincode {pincode} • 15-Min Delivery
+              All-India Delivery • {deliveryInfo.city} ({deliveryInfo.pincode}) • {deliveryInfo.etaLabel}
             </span>
           </div>
 
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
             Order Genuine{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyanAccent via-mintAccent to-indigoAccent">
-              Medicines &amp; Healthcare
+              Medicines All Over India
             </span>{' '}
-            in 15 Minutes
+            in Minutes
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-lg max-w-2xl leading-relaxed">
-            Search across 1,000+ medicines by brand, salt composition, or symptoms — upload your
-            prescription and get temperature-controlled doorstep delivery tracked live in 3D.
+            Serving 19,000+ Indian pincodes across all 28 states &amp; 8 UTs — search 1,000+
+            medicines, upload your prescription, and track cold-chain delivery live in 3D.
           </p>
 
           {/* Instant Medicine Search Box */}
